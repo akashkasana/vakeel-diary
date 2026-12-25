@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1e3a">
+<meta name="description" content="Vakeel Diary — free, offline-first, Hindi + English case diary for Indian advocates. Hearing dates, next-date tracking and client updates. Data stays on your device.">
+<title>Vakeel Diary — वकील डायरी</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">⚖️</span>
+    <div>
+      <h1>Vakeel Diary</h1>
+      <p>वकील डायरी · free &amp; offline · data sirf aapke phone mein</p>
+    </div>
+  </div>
+  <button id="installBtn" class="btn btn-ghost" hidden>📲 Install</button>
+</header>
+
+<main>
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><strong id="statToday">0</strong><span>Aaj · Today</span></div>
+    <div class="stat"><strong id="statWeek">0</strong><span>7 din · This week</span></div>
+    <div class="stat"><strong id="statOverdue">0</strong><span>Date nikal gayi · Overdue</span></div>
+    <div class="stat"><strong id="statTotal">0</strong><span>Kul case · Total</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Views">
+    <button data-view="upcoming" class="tab active">Aane wali tareekhein</button>
+    <button data-view="today" class="tab">Aaj</button>
+    <button data-view="overdue" class="tab">Date confirm karo</button>
+    <button data-view="all" class="tab">Saare case</button>
+    <button data-view="checklists" class="tab">Checklists</button>
+  </nav>
+
+  <section id="casesSection">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="🔎 Case, party, court ya CNR khojein…" aria-label="Search cases">
+      <button id="addBtn" class="btn btn-primary">＋ Naya case</button>
+    </div>
+    <div id="caseList" class="case-list"></div>
+    <p id="emptyState" class="empty" hidden>
+      Abhi koi case nahi hai.<br>
+      <strong>＋ Naya case</strong> dabayein, ya eCourts ka SMS/email paste karke auto-fill karein.
+    </p>
+  </section>
+
+  <section id="checklistSection" hidden>
+    <div class="checklists" id="checklists"></div>
+    <p class="disclaimer">Ye checklists aam jaankari ke liye hain, legal advice nahi. Har case ke tathya alag hote hain — apne vakil se salah lein. · General information only, not legal advice.</p>
+  </section>
+
+  <section class="data-tools">
+    <h2>Backup &amp; Calendar</h2>
+    <div class="tool-row">
+      <button id="exportIcs" class="btn">📅 Calendar (.ics) export</button>
+      <button id="exportJson" class="btn">⬇️ Backup download</button>
+      <label class="btn file-btn">⬆️ Backup restore
+        <input id="importJson" type="file" accept="application/json" hidden>
+      </label>
+      <button id="demoBtn" class="btn">👀 Demo data dekhein</button>
+    </div>
+    <p class="privacy">🔒 Koi account nahi, koi server nahi. Aapke case ka data sirf is browser mein rehta hai. Phone badalne se pehle backup download kar lein.</p>
+  </section>
+</main>
+
+<dialog id="caseDialog">
+  <form id="caseForm" method="dialog">
+    <h2 id="dialogTitle">Naya case</h2>
+
+    <details class="paste-box">
+      <summary>📩 eCourts SMS / email paste karke auto-fill karein</summary>
+      <textarea id="pasteText" rows="4" placeholder="Yahan eCourts ka message paste karein… CNR, case number aur next date apne aap bhar jayegi."></textarea>
+      <button type="button" id="parseBtn" class="btn">Auto-fill karein</button>
+      <p id="parseMsg" class="parse-msg" role="status"></p>
+    </details>
+
+    <label>Case ka naam / Party *<input name="title" required placeholder="e.g. Ramesh vs State"></label>
+    <div class="grid2">
+      <label>Case number<input name="caseNumber" placeholder="CC NI Act/725/2026"></label>
+      <label>CNR<input name="cnr" maxlength="16" placeholder="DLNT020103142026"></label>
+    </div>
+    <div class="grid2">
+      <label>Court<input name="court" placeholder="Rohini Courts, Delhi"></label>
+      <label>Court No. / Judge<input name="courtNo" placeholder="Court No. 38"></label>
+    </div>
+    <div class="grid2">
+      <label>Agli tareekh *<input name="nextDate" type="date" required></label>
+      <label>Stage / Purpose<input name="stage" placeholder="Appearance, Evidence, Arguments…"></label>
+    </div>
+    <div class="grid2">
+      <label>Client ka naam<input name="client" placeholder="Client name"></label>
+      <label>Client mobile (WhatsApp)<input name="clientPhone" inputmode="tel" placeholder="98XXXXXXXX"></label>
+    </div>
+    <label>Notes<textarea name="notes" rows="2" placeholder="Koi khaas baat…"></textarea></label>
+
+    <div class="dialog-actions">
+      <button type="button" id="cancelBtn" class="btn">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save karein</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>
+  <p>Vakeel Diary — ek free open-source project Indian advocates ke liye. MIT Licence.</p>
+</footer>
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
